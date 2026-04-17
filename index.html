@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabela de Ataques e Ameaças em Cibersegurança</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; background: #f9f9f7; color: #1a1a18; padding: 2rem; }
+  h1 { font-size: 20px; font-weight: 500; margin-bottom: 0.25rem; color: #1a1a18; }
+  .subtitle { font-size: 13px; color: #888780; margin-bottom: 1.5rem; }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .filter-btn { background: transparent; border: 0.5px solid #b4b2a9; border-radius: 8px; padding: 5px 12px; font-size: 12px; cursor: pointer; color: #5f5e5a; font-family: inherit; }
+  .filter-btn:hover { background: #f1efe8; }
+  .filter-btn.active { background: #e6f1fb; color: #185fa5; border-color: #85b7eb; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; border-radius: 12px; overflow: hidden; border: 0.5px solid #d3d1c7; }
+  th { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: #888780; padding: 10px 12px; border-bottom: 0.5px solid #d3d1c7; text-align: left; background: #f9f9f7; }
+  td { padding: 10px 12px; border-bottom: 0.5px solid #f1efe8; vertical-align: top; color: #1a1a18; line-height: 1.5; }
+  tr:hover td { background: #f9f9f7; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .cat-dos    { background: #FCEBEB; color: #A32D2D; }
+  .cat-social { background: #FAEEDA; color: #854F0B; }
+  .cat-phishing { background: #FBEAF0; color: #993556; }
+  .cat-roubo  { background: #EEEDFE; color: #534AB7; }
+  .cat-dados  { background: #E1F5EE; color: #0F6E56; }
+  .cat-sistema{ background: #FAECE7; color: #993C1D; }
+  .cat-malware{ background: #E6F1FB; color: #185FA5; }
+  .name-en { font-size: 11px; color: #888780; display: block; margin-top: 2px; }
+  col.c1 { width: 18%; }
+  col.c2 { width: 14%; }
+  col.c3 { width: 13%; }
+  col.c4 { width: 33%; }
+  col.c5 { width: 22%; }
+  .count { font-size: 12px; color: #888780; margin-left: 8px; }
+</style>
+</head>
+<body>
+
+<h1>Ataques e Ameaças em Cibersegurança</h1>
+<p class="subtitle">Designações, modos de atuação e intenções — 28 ameaças em 7 categorias</p>
+
+<div class="filter-bar" id="filters">
+  <button class="filter-btn active" onclick="filter(this,'all')">Todos <span class="count" id="count-all">28</span></button>
+  <button class="filter-btn" onclick="filter(this,'dos')">DoS / DDoS</button>
+  <button class="filter-btn" onclick="filter(this,'social')">Eng. Social</button>
+  <button class="filter-btn" onclick="filter(this,'phishing')">Phishing</button>
+  <button class="filter-btn" onclick="filter(this,'roubo')">Roubo de Dados</button>
+  <button class="filter-btn" onclick="filter(this,'dados')">Manipulação</button>
+  <button class="filter-btn" onclick="filter(this,'sistema')">Danos ao Sistema</button>
+  <button class="filter-btn" onclick="filter(this,'malware')">Malware</button>
+</div>
+
+<table id="cyberTable">
+  <colgroup>
+    <col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Designação</th>
+      <th>Categoria</th>
+      <th>Origem / Alvo</th>
+      <th>Modo de atuação</th>
+      <th>Intenção / Impacto</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- DoS / DDoS -->
+    <tr data-cat="dos">
+      <td><strong>DoS</strong><span class="name-en">Denial of Service</span></td>
+      <td><span class="badge cat-dos">DoS / DDoS</span></td>
+      <td>Único atacante → servidor/serviço</td>
+      <td>Inundação de pedidos legítimos ou malformados a partir de uma única origem, esgotando os recursos do alvo (CPU, RAM, largura de banda).</td>
+      <td>Tornar o serviço indisponível para utilizadores legítimos; prejudicar operações ou reputação.</td>
+    </tr>
+    <tr data-cat="dos">
+      <td><strong>DDoS</strong><span class="name-en">Distributed Denial of Service</span></td>
+      <td><span class="badge cat-dos">DoS / DDoS</span></td>
+      <td>Botnet / múltiplas origens → infraestrutura</td>
+      <td>Coordenação de milhares de dispositivos comprometidos (botnet) para saturar simultaneamente a capacidade de um serviço ou rede.</td>
+      <td>Interrupção massiva de serviços críticos; extorsão; cobertura para outros ataques em simultâneo.</td>
+    </tr>
+    <tr data-cat="dos">
+      <td><strong>Amplification Attack</strong><span class="name-en">DNS/NTP Amplification</span></td>
+      <td><span class="badge cat-dos">DoS / DDoS</span></td>
+      <td>Atacante → servidores DNS/NTP → vítima</td>
+      <td>Exploração de protocolos que retornam respostas muito maiores que o pedido. O atacante falsifica o IP de origem (spoofing) para dirigir o tráfego amplificado à vítima.</td>
+      <td>Volume de tráfego superior ao possível com recursos próprios; dificuldade de rastreio.</td>
+    </tr>
+    <!-- Engenharia Social -->
+    <tr data-cat="social">
+      <td><strong>Engenharia Social</strong><span class="name-en">Social Engineering</span></td>
+      <td><span class="badge cat-social">Eng. Social</span></td>
+      <td>Atacante humano → utilizador/colaborador</td>
+      <td>Manipulação psicológica que explora confiança, autoridade, urgência ou medo para levar a vítima a revelar informação ou executar ações prejudiciais.</td>
+      <td>Obter credenciais, acesso físico ou informação sigilosa sem recurso a técnicas técnicas complexas.</td>
+    </tr>
+    <tr data-cat="social">
+      <td><strong>Pretexting</strong><span class="name-en">Pretexting</span></td>
+      <td><span class="badge cat-social">Eng. Social</span></td>
+      <td>Atacante → vítima (telefone/email/presencial)</td>
+      <td>O atacante cria um cenário fictício convincente (ex: técnico de suporte, auditor, colega) para extrair informação sensível ou induzir ações.</td>
+      <td>Acesso a sistemas, dados pessoais ou financeiros; preparação para ataques mais elaborados.</td>
+    </tr>
+    <tr data-cat="social">
+      <td><strong>Baiting</strong><span class="name-en">Baiting</span></td>
+      <td><span class="badge cat-social">Eng. Social</span></td>
+      <td>Dispositivo físico ou online → utilizador curioso</td>
+      <td>Abandono de pen drives ou ligações maliciosas com conteúdo apelativo (filmes, prémios) que instalam malware quando acedidos.</td>
+      <td>Instalação de software malicioso; comprometimento da rede interna de uma organização.</td>
+    </tr>
+    <tr data-cat="social">
+      <td><strong>Quid Pro Quo</strong><span class="name-en">Quid Pro Quo</span></td>
+      <td><span class="badge cat-social">Eng. Social</span></td>
+      <td>Atacante → vítima (telefone/chat)</td>
+      <td>Oferta de um serviço ou benefício em troca de informação (ex: fingir ser suporte técnico e pedir credenciais para "resolver" um problema).</td>
+      <td>Obtenção de credenciais ou acesso a sistemas sob a aparência de ajuda legítima.</td>
+    </tr>
+    <!-- Phishing -->
+    <tr data-cat="phishing">
+      <td><strong>Phishing</strong><span class="name-en">Phishing</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>Email / web → utilizadores em massa</td>
+      <td>Envio massivo de mensagens fraudulentas que imitam entidades legítimas (bancos, serviços online), direcionando a vítima para sites falsos onde insere credenciais.</td>
+      <td>Roubo de credenciais, dados bancários ou identidade; acesso não autorizado a contas.</td>
+    </tr>
+    <tr data-cat="phishing">
+      <td><strong>Spear Phishing</strong><span class="name-en">Spear Phishing</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>Email dirigido → alvo específico</td>
+      <td>Versão personalizada do phishing com recurso a informação real sobre a vítima (nome, cargo, colegas) para aumentar a credibilidade do ataque.</td>
+      <td>Comprometimento de contas de alto valor; acesso a redes corporativas; espionagem.</td>
+    </tr>
+    <tr data-cat="phishing">
+      <td><strong>Whaling</strong><span class="name-en">Whaling / CEO Fraud</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>Email → executivos / administradores</td>
+      <td>Spear phishing direcionado a figuras de topo (CEO, CFO), frequentemente para autorizar transferências financeiras fraudulentas ou revelar dados estratégicos.</td>
+      <td>Fraude financeira de elevado valor; fuga de informação estratégica ou confidencial.</td>
+    </tr>
+    <tr data-cat="phishing">
+      <td><strong>Smishing</strong><span class="name-en">SMS Phishing</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>SMS → utilizador móvel</td>
+      <td>Phishing via mensagem de texto com links maliciosos ou pedidos urgentes de resposta, explorando a confiança em notificações por SMS.</td>
+      <td>Roubo de credenciais, dados pessoais ou instalação de malware em dispositivos móveis.</td>
+    </tr>
+    <tr data-cat="phishing">
+      <td><strong>Vishing</strong><span class="name-en">Voice Phishing</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>Chamada de voz → vítima</td>
+      <td>Fraude por telefone em que o atacante se faz passar por banco, autoridade fiscal ou suporte técnico, criando urgência para obter dados sensíveis.</td>
+      <td>Obtenção de códigos de autenticação, PINs, dados bancários ou acesso remoto ao dispositivo.</td>
+    </tr>
+    <tr data-cat="phishing">
+      <td><strong>Pharming</strong><span class="name-en">Pharming / DNS Spoofing</span></td>
+      <td><span class="badge cat-phishing">Phishing</span></td>
+      <td>DNS / router → navegador da vítima</td>
+      <td>Manipulação do DNS ou do ficheiro hosts para redirecionar automaticamente o utilizador para sites falsos, mesmo sem clicar em links maliciosos.</td>
+      <td>Roubo silencioso de credenciais; a vítima não percebe que está num site fraudulento.</td>
+    </tr>
+    <!-- Roubo de credenciais -->
+    <tr data-cat="roubo">
+      <td><strong>Credential Stuffing</strong><span class="name-en">Credential Stuffing</span></td>
+      <td><span class="badge cat-roubo">Roubo de Dados</span></td>
+      <td>Bases de dados vazadas → múltiplos serviços</td>
+      <td>Uso automatizado de pares utilizador/palavra-passe obtidos em fugas anteriores para tentar acesso em múltiplas plataformas, explorando a reutilização de passwords.</td>
+      <td>Acesso a contas de e-commerce, bancos, redes sociais; fraude e exfiltração de dados.</td>
+    </tr>
+    <tr data-cat="roubo">
+      <td><strong>Brute Force</strong><span class="name-en">Brute Force Attack</span></td>
+      <td><span class="badge cat-roubo">Roubo de Dados</span></td>
+      <td>Ferramenta automatizada → sistema de login</td>
+      <td>Tentativa sistemática e exaustiva de todas as combinações possíveis de palavras-passe até encontrar a correta. Pode usar dicionários de palavras comuns (dictionary attack).</td>
+      <td>Acesso não autorizado a contas, sistemas ou ficheiros cifrados.</td>
+    </tr>
+    <tr data-cat="roubo">
+      <td><strong>Keylogging</strong><span class="name-en">Keylogger</span></td>
+      <td><span class="badge cat-roubo">Roubo de Dados</span></td>
+      <td>Software/hardware → dispositivo da vítima</td>
+      <td>Registo silencioso de todas as teclas premidas pelo utilizador, capturando palavras-passe, mensagens e dados bancários em tempo real.</td>
+      <td>Roubo contínuo e invisível de credenciais e informação confidencial.</td>
+    </tr>
+    <tr data-cat="roubo">
+      <td><strong>Man-in-the-Middle</strong><span class="name-en">MitM Attack</span></td>
+      <td><span class="badge cat-roubo">Roubo de Dados</span></td>
+      <td>Atacante interposto → comunicação cliente/servidor</td>
+      <td>Intercetação e eventualmente alteração de comunicações entre duas partes sem o conhecimento de nenhuma delas (ex: redes Wi-Fi públicas não seguras, ARP poisoning).</td>
+      <td>Roubo de credenciais, sessões, dados bancários; injeção de conteúdo malicioso.</td>
+    </tr>
+    <tr data-cat="roubo">
+      <td><strong>Password Spraying</strong><span class="name-en">Password Spraying</span></td>
+      <td><span class="badge cat-roubo">Roubo de Dados</span></td>
+      <td>Atacante → múltiplas contas</td>
+      <td>Tentativa de poucas palavras-passe muito comuns (ex: "Password1!") em muitas contas diferentes, evitando o bloqueio por tentativas excessivas numa só conta.</td>
+      <td>Acesso a contas corporativas sem disparar alertas de segurança.</td>
+    </tr>
+    <!-- Manipulação de dados -->
+    <tr data-cat="dados">
+      <td><strong>Data Tampering</strong><span class="name-en">Data Tampering</span></td>
+      <td><span class="badge cat-dados">Manipulação</span></td>
+      <td>Atacante com acesso → base de dados / ficheiros</td>
+      <td>Modificação não autorizada e intencional de dados em sistemas, bases de dados ou registos, podendo ser subtil para dificultar a deteção.</td>
+      <td>Fraude, sabotagem de operações, comprometimento da integridade de registos críticos.</td>
+    </tr>
+    <tr data-cat="dados">
+      <td><strong>Ransomware</strong><span class="name-en">Ransomware</span></td>
+      <td><span class="badge cat-dados">Manipulação</span></td>
+      <td>Malware → ficheiros/sistemas da vítima</td>
+      <td>Cifra dos dados ou sistemas da vítima, tornando-os inacessíveis. O atacante exige resgate (geralmente em criptomoeda) para fornecer a chave de decifra.</td>
+      <td>Extorsão financeira; paralisia de organizações; destruição de dados se o resgate não for pago.</td>
+    </tr>
+    <tr data-cat="dados">
+      <td><strong>SQL Injection</strong><span class="name-en">SQLi</span></td>
+      <td><span class="badge cat-dados">Manipulação</span></td>
+      <td>Input malicioso → base de dados</td>
+      <td>Inserção de comandos SQL maliciosos em campos de entrada de aplicações web vulneráveis, permitindo ler, alterar, eliminar dados ou executar comandos no servidor.</td>
+      <td>Exfiltração, alteração ou eliminação de bases de dados; acesso administrativo não autorizado.</td>
+    </tr>
+    <tr data-cat="dados">
+      <td><strong>Wiper Malware</strong><span class="name-en">Data Wiper / Destructive Malware</span></td>
+      <td><span class="badge cat-dados">Manipulação</span></td>
+      <td>Malware → sistemas da vítima</td>
+      <td>Software malicioso concebido exclusivamente para eliminar ou tornar irrecuperáveis dados e sistemas, sem objetivo de resgate. Frequentemente associado a ataques de Estado.</td>
+      <td>Destruição irreversível de dados; sabotagem de infraestruturas críticas; cobertura de outros ataques.</td>
+    </tr>
+    <!-- Danos ao sistema -->
+    <tr data-cat="sistema">
+      <td><strong>Exploração de Vulnerabilidades</strong><span class="name-en">Exploit / Vulnerability Exploitation</span></td>
+      <td><span class="badge cat-sistema">Danos ao Sistema</span></td>
+      <td>Atacante → software/hardware vulnerável</td>
+      <td>Aproveitamento de falhas de segurança (bugs, configurações erradas) em software ou hardware para executar código arbitrário, escalar privilégios ou comprometer o sistema.</td>
+      <td>Controlo total do sistema; instalação de malware; movimento lateral na rede.</td>
+    </tr>
+    <tr data-cat="sistema">
+      <td><strong>Zero-Day Attack</strong><span class="name-en">Zero-Day Exploit</span></td>
+      <td><span class="badge cat-sistema">Danos ao Sistema</span></td>
+      <td>Atacante → software sem patch disponível</td>
+      <td>Exploração de vulnerabilidades desconhecidas pelo fabricante ou ainda sem correção disponível, pelo que não existem defesas específicas no momento do ataque.</td>
+      <td>Comprometimento de sistemas antes de qualquer mitigação ser possível; elevado impacto e difícil deteção.</td>
+    </tr>
+    <tr data-cat="sistema">
+      <td><strong>Rootkit</strong><span class="name-en">Rootkit</span></td>
+      <td><span class="badge cat-sistema">Danos ao Sistema</span></td>
+      <td>Malware → núcleo do sistema operativo</td>
+      <td>Software que se instala ao nível do kernel ou de boot, ocultando a sua presença e a de outros malwares, garantindo persistência e acesso privilegiado ao sistema.</td>
+      <td>Controlo persistente e invisível do sistema; dificuldade extrema de deteção e remoção.</td>
+    </tr>
+    <tr data-cat="sistema">
+      <td><strong>Supply Chain Attack</strong><span class="name-en">Supply Chain Attack</span></td>
+      <td><span class="badge cat-sistema">Danos ao Sistema</span></td>
+      <td>Atacante → fornecedor de software/hardware → vítima final</td>
+      <td>Comprometimento de um fornecedor ou parceiro de confiança (software, atualizações, hardware) para introduzir código malicioso que chega aos utilizadores finais através de canais legítimos.</td>
+      <td>Infiltração massiva em múltiplas organizações; difícil deteção por via de fontes aparentemente fidedignas.</td>
+    </tr>
+    <!-- Malware -->
+    <tr data-cat="malware">
+      <td><strong>Vírus</strong><span class="name-en">Computer Virus</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Ficheiro infetado → sistema do utilizador</td>
+      <td>Código malicioso que se anexa a ficheiros legítimos e se replica quando esses ficheiros são executados, propagando-se para outros ficheiros e sistemas.</td>
+      <td>Destruição de ficheiros, degradação do sistema, propagação para outros dispositivos.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Worm</strong><span class="name-en">Network Worm</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Rede → sistemas vulneráveis</td>
+      <td>Malware autónomo que se propaga automaticamente pela rede explorando vulnerabilidades, sem necessitar de intervenção humana ou de se anexar a ficheiros.</td>
+      <td>Propagação rápida em larga escala; instalação de payloads adicionais; consumo de recursos de rede.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Trojan</strong><span class="name-en">Trojan Horse</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Software aparentemente legítimo → sistema</td>
+      <td>Malware disfarçado de software legítimo ou desejável. Ao ser instalado pela vítima, executa funções maliciosas ocultas (backdoor, roubo de dados, download de outros malwares).</td>
+      <td>Acesso remoto não autorizado; roubo de dados; instalação de malware adicional.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Spyware</strong><span class="name-en">Spyware</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Software oculto → dispositivo da vítima</td>
+      <td>Software que monitoriza silenciosamente a atividade do utilizador (navegação, teclas, capturas de ecrã, comunicações) e transmite essa informação ao atacante.</td>
+      <td>Espionagem contínua; roubo de credenciais, dados financeiros e informação pessoal.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Adware</strong><span class="name-en">Adware</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Software → dispositivo do utilizador</td>
+      <td>Software que exibe publicidade não solicitada de forma intrusiva. Frequentemente inclui componentes de spyware para recolher dados de navegação e comportamento.</td>
+      <td>Recolha de dados pessoais; degradação do desempenho; redirecionamento para sites maliciosos.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Botnet</strong><span class="name-en">Botnet / Zombie Network</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>C2 server → dispositivos comprometidos</td>
+      <td>Rede de dispositivos infetados (bots/zombies) controlada remotamente por um servidor de comando e controlo (C2), podendo ser usada para DDoS, spam, mineração de cripto, etc.</td>
+      <td>Aluguer de infraestrutura de ataque; operações em larga escala de forma anónima.</td>
+    </tr>
+    <tr data-cat="malware">
+      <td><strong>Cryptojacking</strong><span class="name-en">Cryptojacking / Cryptomining Malware</span></td>
+      <td><span class="badge cat-malware">Malware</span></td>
+      <td>Script/malware → CPU/GPU da vítima</td>
+      <td>Uso não autorizado dos recursos computacionais da vítima para minerar criptomoedas em benefício do atacante, via browser ou malware instalado.</td>
+      <td>Degradação do desempenho e aumento do consumo energético; lucro financeiro para o atacante.</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+function filter(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#cyberTable tbody tr').forEach(row => {
+    row.style.display = (cat === 'all' || row.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
